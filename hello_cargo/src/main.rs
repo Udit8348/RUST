@@ -1,19 +1,16 @@
-use std::io;
 use rand::Rng;
+use std::io;
 // Rng is a trait that specifies which particular rand num generator we're using
 // traits will be covered in more detail in chapter 10
 use std::cmp::Ordering;
 
-
 // rand is not included in the rust standard library, but there is a crate for it
-
 
 fn main() {
     println!("Guess the number!");
     // inlcusive of the lower bound but exclusive of the upper bound
     // let keyword is used to bind a value to a variable
     let secret_number = rand::thread_rng().gen_range(1..101);
-
 
     println!("The secret number is: {}", secret_number);
 
@@ -32,9 +29,11 @@ fn main() {
             // returns io::Result enums of either Ok or Err
             // if we dont add the .expect() then we will get an unused Result warning
             // program will still compile however
+            // hint: prefer match or unwrap to explicitly handle error
             .expect("Failed to read line");
 
         // example of shadowing in Rust
+        // idiomatic approach to avoid using a temp
         // trim on a string will remove white-space
         // trim to result on a number will also remove the (\r)\n added due to human input
         // we do a match here to handle exceptions more explicitly (versus an .expect)
@@ -55,5 +54,4 @@ fn main() {
             }
         }
     }
-    
 }
