@@ -1,15 +1,18 @@
 # Core Language Examples
 
-To compile and run a demo, start in `lang/`:
+> Polished and focused `.rs` file per topic.
 
+**Onetime Setup**
 ```sh
-mkdir -p target
-rustc --edition=2021 shadowing.rs -o target/shadowing && ./target/shadowing
+mkdir -p target # one-time
 ```
 
-To run the unit tests in `testing.rs`:
-
+**Run a demo**
 ```sh
-mkdir -p target
-rustc --edition=2021 --test testing.rs -o target/testing-tests && ./target/testing-tests
+rustc --edition=2024 my_main.rs -o target/my_main && ./target/my_main
+```
+
+**Run the tests marked with `#[test]`**
+```sh
+rustc --edition=2024 --test testing.rs -o target/testing-tests && ./target/testing-tests
 ```

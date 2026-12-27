@@ -1,29 +1,19 @@
-//! Unit tests with `#[test]` and `#[should_panic]`.
+// Test attributes: `#[test]` marks a test, `#[should_panic]` expects a panic; see `lang/README.md` to run the tests.
 
 #[cfg(test)]
 mod tests {
-    fn value() -> f32 {
-        24.5
-    }
-
-    fn util() -> usize {
-        24
+    #[test]
+    fn returns_first_element() {
+        assert_eq!(first(&[3, 5]), 3);
     }
 
     #[test]
     #[should_panic]
-    fn integer_cast_loses_fractional_part() {
-        // The cast truncates 24.5 to 24, so this assertion panics.
-        assert_eq!(value() as usize as f32, value());
+    fn panics_on_empty_slice() {
+        first(&[]);
     }
 
-    #[test]
-    fn value_returns_float() {
-        assert_eq!(value(), 24.5);
-    }
-
-    #[test]
-    fn util_returns_24() {
-        assert_eq!(util(), 24);
+    fn first(values: &[i32]) -> i32 {
+        values[0]
     }
 }

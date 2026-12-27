@@ -6,7 +6,7 @@ use std::cmp::Ordering;
 
 // rand is not included in the rust standard library, but there is a crate for it
 
-fn main() {
+pub(super) fn run() {
     println!("Guess the number!");
     // inlcusive of the lower bound but exclusive of the upper bound
     // let keyword is used to bind a value to a variable
@@ -22,15 +22,17 @@ fn main() {
         // is an associated function similar to an interface?
         let mut guess = String::new();
 
-        io::stdin()
+        let bytes_read = io::stdin()
             // pass in a mutable reference to the new string we created
-            // our in will be appended to the new string
+            // our input will be appended to the new string
             .read_line(&mut guess)
-            // returns io::Result enums of either Ok or Err
-            // if we dont add the .expect() then we will get an unused Result warning
-            // program will still compile however
-            // hint: prefer match or unwrap to explicitly handle error
+            // returns io::Result: Ok with the byte count, or Err on a read error
+            // expect panics on Err; use match to handle it or ? to propagate it
             .expect("Failed to read line");
+
+        if bytes_read == 0 {
+            break;
+        }
 
         // example of shadowing in Rust
         // idiomatic approach to avoid using a temp
