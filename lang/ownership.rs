@@ -1,4 +1,4 @@
-/* learn_string */
+//! Ownership, borrowing, and mutation using `String`.
 
 fn main() {
     describe("Reference Example");
