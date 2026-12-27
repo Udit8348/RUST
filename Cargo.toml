@@ -13,9 +13,5 @@ include = ["src/**/*", "Cargo.toml"]
 name = "hello_cargo"
 path = "./hello_cargo/src/main.rs"
 
-[[bin]]
-name = "unit_test"
-path = "./unit_test/src/main.rs"
-
 [dependencies]
 rand = "0.8.3"
